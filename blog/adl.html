@@ -69,7 +69,7 @@ h2.sec{font-family:'Anton',sans-serif;text-transform:uppercase;font-size:28px;ma
 footer{max-width:1100px;margin:0 auto;padding:36px 20px 48px;border-top:1px solid rgba(244,242,237,.14);display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:rgba(244,242,237,.5)}
 @media (max-width:640px){.pn{grid-template-columns:1fr}.pn .next{text-align:left}article p.body{font-size:17px}}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Adl: Standing Firm for Justice", "author": {"@type": "Person", "name": "Fahad Bin Aman"}, "datePublished": "2026-12-03", "image": "https://images.unsplash.com/photo-1519817650390-64a93db51149?auto=format&fit=crop&w=1600&q=80", "mainEntityOfPage": "https://www.mdfahad.cyou/blog/adl.html"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Adl: Standing Firm for Justice", "author": {"@type": "Person", "name": "Fahad Bin Aman"}, "datePublished": "2026-12-03", "inLanguage": "en", "image": "https://images.unsplash.com/photo-1519817650390-64a93db51149?auto=format&fit=crop&w=1600&q=80", "mainEntityOfPage": "https://www.mdfahad.cyou/blog/adl.html"}</script>
 </head>
 <body>
 <div id="progress"></div>
@@ -101,11 +101,12 @@ footer{max-width:1100px;margin:0 auto;padding:36px 20px 48px;border-top:1px soli
       <li><a href="https://islam365.io/topic/morality-justice_fairness" target="_blank" rel="noopener">Justice and Fairness in Islam — islam365.io</a></li>
 </ul>
 <div class="share">
-<button type="button" id="copyLink">Copy link</button>
+<button type="button" id="copyLink" data-label="Copy link" data-copied="Link copied">Copy link</button>
 <a href="../index.html#blog">All stories →</a>
 </div>
 <nav class="pn">
       <a href="ilm.html"><small>← Previous</small><span>Iqra: Seeking Knowledge Starts with Reading</span></a>
+      <a class="next" href="sabr-bn.html"><small>Next →</small><span>সবর: ধৈর্য যা তোমাকে দৃঢ় রাখে</span></a>
     </nav>
 <div class="more"><h2 class="sec">More from the Journal</h2>
       <a href="sabr.html"><img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&amp;fit=crop&amp;w=1600&amp;q=80" alt="" loading="lazy"><span><small>Islamic · Sabr · 03 Dec 2026</small><b>Sabr: Patience That Holds You Steady</b></span></a>
@@ -120,7 +121,7 @@ document.getElementById('year').textContent=new Date().getFullYear();
 var bar=document.getElementById('progress');
 function onScroll(){var h=document.documentElement;var max=h.scrollHeight-h.clientHeight;bar.style.width=(max>0?(h.scrollTop/max)*100:0)+'%';}
 window.addEventListener('scroll',onScroll,{passive:true});onScroll();
-document.getElementById('copyLink').addEventListener('click',function(){var u=location.href;var b=this;function done(){b.textContent='Link copied';setTimeout(function(){b.textContent='Copy link';},2000);}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(done,function(){b.textContent='Copy this URL: '+u;});}else{b.textContent='Copy this URL: '+u;}});
+document.getElementById('copyLink').addEventListener('click',function(){var u=location.href;var b=this;function done(){b.textContent=b.getAttribute('data-copied');setTimeout(function(){b.textContent=b.getAttribute('data-label');},2000);}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(done,function(){b.textContent='Copy this URL: '+u;});}else{b.textContent='Copy this URL: '+u;}});
 </script>
 </body>
 </html>
