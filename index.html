@@ -119,6 +119,9 @@
   .icard:hover{ background:#1A1A18; color:#FAF9F6; }
   .icard:hover .icard-sub{ color:rgba(250,249,246,.65); }
 
+  /* Anchor sections clear the fixed header */
+  section[id]{ scroll-margin-top:96px; }
+
   /* Utilities missing from the pre-built Tailwind (arbitrary values never compiled) */
   .max-w-6xl{ max-width:72rem; }
   .pt-32{ padding-top:8rem; }
