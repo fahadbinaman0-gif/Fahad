@@ -620,8 +620,8 @@ async function scanCat(c){
   const lists = await Promise.all(CATS.map(async c => (LOCAL[c] && LOCAL[c].length) ? LOCAL[c].map((e, idx) => { const src = typeof e === 'string' ? e : e.s; return {src, c, n: idx+1, cap: (typeof e === 'object' && e.cap) ? e.cap : '', place: (typeof e === 'object' && e.place) ? e.place : '', date: (typeof e === 'object' && e.date) ? e.date : '', story: (typeof e === 'object' && e.story) ? e.story : ''}; }) : scanCat(c)));
   /* Khali category-te sample photo boshan: nijer photo thakle sample asbe na */
   lists.forEach((l, i) => { if (!l.length) lists[i] = SAMPLES[CATS[i]].map((src, idx) => ({src, c: CATS[i], n: idx + 1, cap: '', place:'', date:'', story:''})); });
-  /* sob folder mishiye dekhabe, jate ALL-e ekta folder-er por arekta na ashe */
-  const all=[]; for(let i=0; lists.some(l=>i<l.length); i++) lists.forEach(l=>{ if(i<l.length) all.push(l[i]); });
+  /* ekoi category-r photo eksathe thakbe (CATS order-e, islamic age) */
+  const all=[].concat(...lists);
   galleryLoaded = true;
   galleryPhotos = all;
   if(!all.length){
