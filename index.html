@@ -143,7 +143,7 @@
   .album-cover{ position:relative; aspect-ratio:4/3; overflow:hidden; background:#141414; }
   .album-cover img{ width:100%; height:100%; object-fit:cover; display:block; filter:grayscale(35%); transition:transform .5s ease, filter .5s ease; }
   .album-card:hover .album-cover img{ transform:scale(1.04); filter:grayscale(0%); }
-  .album-cover-empty{ width:100%; height:100%; display:flex; align-items:center; justify-content:center; font-family:'Anton','Noto Sans Bengali',sans-serif; font-size:64px; color:rgba(217,255,60,.35); }
+  .album-cover-empty{ width:100%; height:100%; display:flex; align-items:center; justify-content:center; font-family:'Anton','Noto Sans Bengali',sans-serif; font-size:64px; color:rgba(217,255,60,.85); }
   .album-count{ position:absolute; right:10px; top:10px; background:#D9FF3C; color:#0A0A0A; font-size:11px; letter-spacing:.15em; text-transform:uppercase; padding:4px 10px; }
   .album-meta{ display:flex; align-items:baseline; justify-content:space-between; gap:12px; padding:12px; }
   @media (min-width:640px){ .album-meta{ padding:16px 18px; } }
@@ -161,7 +161,8 @@
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@300;400;500;600;700&family=Amiri:wght@400;700&family=Noto+Sans+Bengali:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@300;400;500;600;700&family=Amiri:wght@400;700&family=Noto+Sans+Bengali:wght@400;500;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@300;400;500;600;700&family=Amiri:wght@400;700&family=Noto+Sans+Bengali:wght@400;500;700&display=swap" rel="stylesheet"></noscript>
 <style>body{font-family:'Space Grotesk','Noto Sans Bengali',sans-serif}.display{font-family:'Anton','Noto Sans Bengali',sans-serif}.jhead-label{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:#D9FF3C;margin-bottom:.75rem}
 .jintro{max-width:26rem;font-size:.9rem;color:rgba(244,242,237,.7);line-height:1.6}
 .jfilter{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1.5rem}
@@ -243,6 +244,7 @@ a:hover .jread{color:#D9FF3C}
   </nav>
   </div>
 
+<main>
 <!-- HERO -->
 <section id="top" class="relative min-h-[100svh] flex flex-col justify-end pt-28 pb-8 px-5 md:px-10 grid-lines overflow-hidden">
   <!-- Hero portrait -->
@@ -532,6 +534,7 @@ a:hover .jread{color:#D9FF3C}
         </div>
   </div>
 </section>
+</main>
 
 <!-- FOOTER -->
 <footer class="px-5 md:px-10 py-10 flex flex-col md:flex-row justify-between items-start md:items-center gap-5 border-t border-bone/15">
