@@ -225,7 +225,7 @@ a:hover .jread{color:#D9FF3C}
       <a href="#work" class="link-underline">Gallery</a>
       <a href="#about" class="link-underline">About</a>
       <a href="#interests" class="link-underline">Interests</a>
-      <a href="#blog" class="link-underline">Blog</a>
+      <a href="#blog" class="link-underline">Journal</a>
       <a href="#contact" class="link-underline">Contact</a>
     </nav>
     <button id="menuBtn" class="md:hidden display text-sm tracking-widest border border-bone px-4 py-2">MENU</button>
@@ -242,7 +242,7 @@ a:hover .jread{color:#D9FF3C}
     <a href="#work" class="menu-link display text-[14vw] leading-none border-b border-ink/20 py-2">Gallery</a>
     <a href="#about" class="menu-link display text-[14vw] leading-none border-b border-ink/20 py-2">About</a>
     <a href="#interests" class="menu-link display text-[14vw] leading-none border-b border-ink/20 py-2">Interests</a>
-    <a href="#blog" class="menu-link display text-[14vw] leading-none border-b border-ink/20 py-2">Blog</a>
+    <a href="#blog" class="menu-link display text-[14vw] leading-none border-b border-ink/20 py-2">Journal</a>
     <a href="#contact" class="menu-link display text-[14vw] leading-none border-b border-ink/20 py-2">Contact</a>
   </nav>
   </div>
@@ -503,7 +503,7 @@ a:hover .jread{color:#D9FF3C}
     </a>
     <a href="blog/ma-baba-bn.html" class="jrow" data-lang="bn" lang="bn">
       <span class="jidx">07</span>
-      <span><h3>মা-বাবা: আল্লাহর পরেই যাঁদের অধিকার</h3><p>কুরআনে আল্লাহর ইবাদতের পরেই যে অধিকারের কথা বলা হয়েছে, সেটি মা-বাবার। এটি কোনো সাধারণ উপদেশ নয় — আল্লাহ নিজে এই নির্দেশ দিয়েছেন।</p></span>
+      <span><h3>মা-বাবা: কুরআনে আল্লাহর ইবাদতের সাথেই যাঁদের কথা</h3><p>কুরআনে আল্লাহর ইবাদতের পরেই যে অধিকারের কথা বলা হয়েছে, সেটি মা-বাবার। এটি কোনো সাধারণ উপদেশ নয় — আল্লাহ নিজে এই নির্দেশ দিয়েছেন।</p></span>
       <span class="jrow-meta">০৩ ডিসেম্বর ২০২৬ · ৪ মিনিট<br><span class="jlang">বাংলা</span></span>
       <span class="jarrow">→</span>
     </a>
@@ -665,6 +665,12 @@ if('IntersectionObserver' in window && workSec){
   const gio=new IntersectionObserver(es=>{ if(es.some(e=>e.isIntersecting)){ gio.disconnect(); loadGalleryData(); } },{rootMargin:'900px 0px'});
   gio.observe(workSec);
 } else loadGalleryData();
+/* Mobile first-load fix: gallery data (boro file) page load-er por background-e agei ana shuru,
+   jeno gallery-te pouchate pouchate album ready thake — "Loading albums..." atke thakbe na */
+window.addEventListener('load',()=>{
+  if('requestIdleCallback' in window) requestIdleCallback(loadGalleryData,{timeout:3000});
+  else setTimeout(loadGalleryData,1500);
+});
 
 /* ---------- Albums: Level 1 cards + Level 2 open/back ---------- */
 function applyFilter(f){
