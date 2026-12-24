@@ -1,6 +1,80 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://www.mdfahad.cyou/</loc><lastmod>2026-12-04</lastmod><priority>1.0</priority></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://www.mdfahad.cyou/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://www.mdfahad.cyou/images/mushrooms-after-rain.webp</image:loc>
+      <image:title>Mushrooms after the rain</image:title>
+      <image:caption>Tiny mushrooms growing after the rain.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.mdfahad.cyou/images/sunset.webp</image:loc>
+      <image:title>Sunset</image:title>
+      <image:caption>The sun going down behind the trees.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.mdfahad.cyou/images/golden-sunrise-cloud-sea-sajek.webp</image:loc>
+      <image:title>Golden sunrise over the cloud sea — Sajek</image:title>
+      <image:caption>Morning light over the cloud sea in Sajek.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.mdfahad.cyou/images/dawn-cloud-sea-sajek.webp</image:loc>
+      <image:title>Dawn over the cloud sea — Sajek</image:title>
+      <image:caption>Soft dawn light over the clouds in Sajek.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.mdfahad.cyou/images/ship-on-the-river.webp</image:loc>
+      <image:title>Ship on the river</image:title>
+      <image:caption>A cargo ship on the river under a cloudy sky.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.mdfahad.cyou/images/green-hills-blue-sky.webp</image:loc>
+      <image:title>Green hills under a blue sky</image:title>
+      <image:caption>Layered green hills under a clear blue sky.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.mdfahad.cyou/images/old-heritage-building.webp</image:loc>
+      <image:title>Old heritage building</image:title>
+      <image:caption>A traveller looking up at an old heritage building.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.mdfahad.cyou/images/railway-station.webp</image:loc>
+      <image:title>Railway station</image:title>
+      <image:caption>A quiet moment at the railway station.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.mdfahad.cyou/images/kids-playing-ball.webp</image:loc>
+      <image:title>Kids playing ball</image:title>
+      <image:caption>Kids playing ball in the afternoon light.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.mdfahad.cyou/images/hiker-misty-hilltop-sitakundu.webp</image:loc>
+      <image:title>Hiker on a misty hilltop — Sitakundu</image:title>
+      <image:caption>A hiker on a misty hilltop in Sitakundu.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.mdfahad.cyou/images/shahada-flags-blue-sky.webp</image:loc>
+      <image:title>Shahada flags under a blue sky</image:title>
+      <image:caption>Shahada flags flying under a blue sky.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.mdfahad.cyou/images/ginger-cat-in-the-sun.webp</image:loc>
+      <image:title>Ginger cat in the sun</image:title>
+      <image:caption>A ginger cat enjoying a pat in the sunlight.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.mdfahad.cyou/images/ginger-cat-profile.webp</image:loc>
+      <image:title>Ginger cat in profile</image:title>
+      <image:caption>A ginger cat in profile against the blue sky.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.mdfahad.cyou/images/fahad-bin-aman-portrait.webp</image:loc>
+      <image:title>Fahad Bin Aman</image:title>
+      <image:caption>Portrait of photographer Fahad Bin Aman</image:caption>
+    </image:image>
+  </url>
   <url><loc>https://www.mdfahad.cyou/blog/sabr.html</loc><lastmod>2026-12-03</lastmod><priority>0.8</priority></url>
   <url><loc>https://www.mdfahad.cyou/blog/shukr.html</loc><lastmod>2026-12-03</lastmod><priority>0.8</priority></url>
   <url><loc>https://www.mdfahad.cyou/blog/ilm.html</loc><lastmod>2026-12-03</lastmod><priority>0.8</priority></url>
