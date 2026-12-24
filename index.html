@@ -622,20 +622,10 @@ async function scanCat(c){
   }
   return out;
 }
-async function initGallery(){
-  const lists = await Promise.all(CATS.map(async c => Object.prototype.hasOwnProperty.call(LOCAL,c) ? LOCAL[c].map((e, idx) => { const src = typeof e === 'string' ? e : e.s; return {src, c, n: idx+1, cap: (typeof e === 'object' && e.cap) ? e.cap : '', place: (typeof e === 'object' && e.place) ? e.place : '', date: (typeof e === 'object' && e.date) ? e.date : '', story: (typeof e === 'object' && e.story) ? e.story : ''}; }) : scanCat(c)));
-  /* Khali category-te sample photo boshan: nijer photo thakle sample asbe na */
-  lists.forEach((l, i) => { if (!l.length) lists[i] = SAMPLES[CATS[i]].map((src, idx) => ({src, c: CATS[i], n: idx + 1, cap: '', place:'', date:'', story:''})); });
-  /* ekoi category-r photo eksathe thakbe (CATS order-e, islamic age) */
-  const all=[].concat(...lists);
-  galleryLoaded = true;
-  galleryPhotos = all;
-  CATS.forEach((c,i)=>{ photosByCat[c]=lists[i]; });
-  if(!all.length){
-    gallery.innerHTML = '<p class="text-bone/50 text-sm md:text-base" style="column-span:all">Photos coming soon.</p>';
-    return;
-  }
-  gallery.innerHTML = all.map(o=>`
+let META={};
+const catLoading={};
+function cardHtml(o){
+  return `
   <figure data-key="${o.c}-${o.n}" data-cat="${o.c}" data-cursor class="shot gal card relative mb-3 md:mb-4 break-inside-avoid border border-bone/10 cursor-pointer reveal" data-src="${o.src}" data-title="${o.cap || label(o.c)}">
     <img src="${o.src}" alt="${o.cap || (label(o.c) + ' photo ' + o.n)}" class="w-full h-auto block" loading="lazy">
     <figcaption class="tag absolute bottom-0 left-0 w-full bg-acid text-ink px-4 py-3">
@@ -645,10 +635,29 @@ async function initGallery(){
         <span class="text-[10px] uppercase tracking-[0.2em]">${o.n}</span>
       </span>
     </figcaption>
-  </figure>`).join('');
+  </figure>`;
+}
+function buildCat(c){
+  const entries=(window.LOCAL_DATA&&window.LOCAL_DATA[c])||[];
+  const list=entries.map((e,idx)=>{ const src=typeof e==='string'?e:e.s;
+    return {src,c,n:idx+1,cap:(typeof e==='object'&&e.cap)?e.cap:'',place:(typeof e==='object'&&e.place)?e.place:'',date:(typeof e==='object'&&e.date)?e.date:'',story:(typeof e==='object'&&e.story)?e.story:''}; });
+  photosByCat[c]=list;
+  galleryPhotos=galleryPhotos.concat(list);
+  galleryLoaded=true;
+  const tmp=document.createElement('div');
+  tmp.innerHTML=list.map(cardHtml).join('');
+  while(tmp.firstChild) gallery.appendChild(tmp.firstChild);
   gallery.querySelectorAll('.reveal').forEach(el=>io.observe(el));
-  applyFilter(currentFilter);
-  renderAlbums();
+}
+function loadCat(c,done){
+  if(photosByCat[c]){ done(true); return; }
+  if(catLoading[c]){ catLoading[c].push(done); return; }
+  catLoading[c]=[done];
+  const s=document.createElement('script');
+  s.src='gallery-'+c+'.js';
+  s.onload=()=>{ buildCat(c); catLoading[c].forEach(f=>f(true)); delete catLoading[c]; };
+  s.onerror=()=>{ catLoading[c].forEach(f=>f(false)); delete catLoading[c]; };
+  document.head.appendChild(s);
 }
 /* Gallery data lazy-load: #work section-er kache scroll korlei gallery-data.js ashe */
 let galleryStarted=false;
@@ -656,7 +665,7 @@ function loadGalleryData(){
   if(galleryStarted) return; galleryStarted=true;
   const s=document.createElement('script');
   s.src='gallery-data.js';
-  s.onload=()=>{ LOCAL=window.LOCAL_DATA||{}; initGallery(); };
+  s.onload=()=>{ META=window.GALLERY_META||{}; renderAlbums(); };
   s.onerror=()=>{ albumsEl.innerHTML='<p class="album-loading">Albums could not be loaded. Please reload the page.</p>'; };
   document.head.appendChild(s);
 }
@@ -696,21 +705,34 @@ function renderAlbums(){
   albumsEl.innerHTML=CATS.map(c=>{
     const list=photosByCat[c]||[];
     const cover=coverFor(c);
-    const coverHtml=cover
-      ? `<img src="${cover.src}" alt="${LABELS[c]} album cover" loading="lazy">`
+    const coverSrc=cover?cover.src:((META[c]&&META[c].cover)||'');
+    const coverHtml=coverSrc
+      ? `<img src="${coverSrc}" alt="${LABELS[c]} album cover" loading="lazy">`
       : `<div class="album-cover-empty">${LABELS[c].split(' ').map(w=>w[0]).join('')}</div>`;
     return `<article class="album-card reveal in" data-cat="${c}" data-cursor>
-      <div class="album-cover">${coverHtml}<span class="album-count">${countTxt(list.length)}</span></div>
+      <div class="album-cover">${coverHtml}<span class="album-count">${countTxt(photosByCat[c]?list.length:((META[c]&&META[c].count)||0))}</span></div>
       <div class="album-meta"><h3 class="album-name">${LABELS[c]}</h3><span class="album-view">View album &rarr;</span></div>
     </article>`;
   }).join('');
 }
 function openAlbum(c){
-  currentFilter=c; applyFilter(c);
+  currentFilter=c;
   albumTitle.textContent=LABELS[c];
-  albumCount.textContent=countTxt((photosByCat[c]||[]).length);
+  albumCount.textContent=countTxt(photosByCat[c]?photosByCat[c].length:((META[c]&&META[c].count)||0));
   albumsEl.classList.add('hidden'); albumBar.classList.remove('hidden'); galleryEl.classList.remove('hidden');
   document.getElementById('work').scrollIntoView({behavior:'smooth'});
+  const em=document.getElementById('galleryEmpty');
+  if(photosByCat[c]){ applyFilter(c); return; }
+  if(!((META[c]&&META[c].count)>0)){
+    applyFilter(c);
+    if(em){ em.textContent='No photos in this category yet.'; em.classList.remove('hidden'); }
+    return;
+  }
+  if(em){ em.textContent='Loading photos...'; em.classList.remove('hidden'); }
+  loadCat(c,ok=>{
+    if(em) em.textContent=ok?'No photos in this category yet.':'Photos could not be loaded. Please reload the page.';
+    if(currentFilter===c){ applyFilter(c); if(!ok&&em) em.classList.remove('hidden'); }
+  });
 }
 function closeAlbum(){
   currentFilter='all'; applyFilter('all');
