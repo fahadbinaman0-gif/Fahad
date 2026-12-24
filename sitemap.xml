@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://www.mdfahad.cyou/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>1.0</priority>
     <image:image>
       <image:loc>https://www.mdfahad.cyou/images/mushrooms-after-rain.webp</image:loc>
@@ -74,7 +74,17 @@
       <image:title>Fahad Bin Aman</image:title>
       <image:caption>Portrait of photographer Fahad Bin Aman</image:caption>
     </image:image>
-  </url>
+      <image:image>
+      <image:loc>https://www.mdfahad.cyou/images/cloud-sea-sajek.webp</image:loc>
+      <image:title>Morning sun over the cloud sea — Sajek</image:title>
+      <image:caption>The morning sun shining over a sea of clouds in Sajek.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.mdfahad.cyou/images/sajek-hills-clouds.webp</image:loc>
+      <image:title>Cloud sea below the hills — Sajek</image:title>
+      <image:caption>A sea of clouds below the green hills of Sajek.</image:caption>
+    </image:image>
+</url>
   <url><loc>https://www.mdfahad.cyou/blog/sabr.html</loc><lastmod>2026-12-03</lastmod><priority>0.8</priority></url>
   <url><loc>https://www.mdfahad.cyou/blog/shukr.html</loc><lastmod>2026-12-03</lastmod><priority>0.8</priority></url>
   <url><loc>https://www.mdfahad.cyou/blog/ilm.html</loc><lastmod>2026-12-03</lastmod><priority>0.8</priority></url>
